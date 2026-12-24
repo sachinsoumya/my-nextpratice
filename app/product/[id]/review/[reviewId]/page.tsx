@@ -1,16 +1,19 @@
 import { Suspense } from "react";
+import ReviewChild from "./reviewChild";
 
-const ReviewPage = async ({params}: {params:{reviewId:string}})=>{
-
-    const {reviewId} = await params;
-
-    return (
-        <div>
-            <Suspense fallback ={<div>Loading...</div>}>
-                <h1>Review Page - {reviewId}</h1>
-            </Suspense>
-        </div>
-    )
-}
+const ReviewPage = async ({
+  params,
+}: {
+  params: Promise<{ reviewId: string }>;
+}) => {
+  return (
+    <div>
+      <Suspense fallback={<div>Loading...</div>}>
+        <ReviewChild params={params} />
+        {/* <h1>Review Page - {reviewId}</h1> */}
+      </Suspense>
+    </div>
+  );
+};
 
 export default ReviewPage;
