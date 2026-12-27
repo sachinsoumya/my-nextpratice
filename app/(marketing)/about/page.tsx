@@ -8,7 +8,15 @@ export const metadata: Metadata = {
 };
 
 
-export default function AboutPage() {
+export default async  function AboutPage(props : {params : Promise<{id:string}>} ) {
+
+  const { params} = props;
+
+  const result = await params;
+
+  console.log(result);
+
+  
   return (
     <div>
       <h1>About Page</h1>
