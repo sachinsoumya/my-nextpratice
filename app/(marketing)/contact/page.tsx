@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   description: "This is the contact page of my next.js app",
 };
 
+
+
 export default function ContactPage() {
   return (
     <div>

@@ -11,6 +11,10 @@ export default async function EachBlogPage({
   const { id } = await params;
   const { type } = await searchParams;
 
+  if(Number(id) >1){
+    throw new Error("Error in Blog Page");
+  }
+
   console.log(id);
   console.log(type);
 
